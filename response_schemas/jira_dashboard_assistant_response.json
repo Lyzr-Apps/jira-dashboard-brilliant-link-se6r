@@ -1,0 +1,22 @@
+{
+  "agent_name": "Jira Dashboard Assistant",
+  "agent_id": "6999acb13932d6fc00e7dc3b",
+  "description": "An AI-powered project management assistant that helps users manage tasks, create issues, update statuses, track sprints, assign work to team members, and provide project insights and summaries",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "action_type": "string",
+    "task_data": "string",
+    "summary_data": "string",
+    "tasks_list": "string"
+  },
+  "example_response": {
+    "message": "The main response message from the assistant",
+    "action_type": "Type of action performed",
+    "task_data": "sample",
+    "summary_data": "sample",
+    "tasks_list": "sample"
+  }
+}

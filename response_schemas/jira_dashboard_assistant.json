@@ -1,0 +1,100 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "AgentResponse",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "description": "The main response message from the assistant"
+        },
+        "action_type": {
+          "type": "string",
+          "description": "Type of action performed: create_task, update_task, sprint_summary, project_insight, task_list, general_response",
+          "enum": [
+            "create_task",
+            "update_task",
+            "sprint_summary",
+            "project_insight",
+            "task_list",
+            "general_response"
+          ]
+        },
+        "task_data": {
+          "type": ["object", "null"],
+          "description": "Task data when creating or updating a task",
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "priority": { "type": "string" },
+            "status": { "type": "string" },
+            "type": { "type": "string" },
+            "assignee": { "type": "string" },
+            "sprint": { "type": "string" },
+            "story_points": { "type": "number" }
+          },
+          "required": [
+            "title",
+            "description",
+            "priority",
+            "status",
+            "type",
+            "assignee",
+            "sprint",
+            "story_points"
+          ]
+        },
+        "summary_data": {
+          "type": ["object", "null"],
+          "description": "Summary data for sprint or project summaries",
+          "properties": {
+            "total_tasks": { "type": "number" },
+            "completed": { "type": "number" },
+            "in_progress": { "type": "number" },
+            "to_do": { "type": "number" },
+            "in_review": { "type": "number" },
+            "completion_percentage": { "type": "number" },
+            "insights": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "required": [
+            "total_tasks",
+            "completed",
+            "in_progress",
+            "to_do",
+            "in_review",
+            "completion_percentage",
+            "insights"
+          ]
+        },
+        "tasks_list": {
+          "type": ["array", "null"],
+          "description": "List of tasks when returning multiple tasks",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "priority": { "type": "string" },
+              "status": { "type": "string" },
+              "type": { "type": "string" },
+              "assignee": { "type": "string" }
+            },
+            "required": ["title", "priority", "status", "type", "assignee"]
+          }
+        }
+      },
+      "required": [
+        "message",
+        "action_type",
+        "task_data",
+        "summary_data",
+        "tasks_list"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

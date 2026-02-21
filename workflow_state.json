@@ -1,0 +1,20 @@
+{
+  "agents": [
+    {
+      "agent_id": "6999acb13932d6fc00e7dc3b",
+      "name": "Jira Dashboard Assistant",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "type": "text",
+      "has_tools": false,
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "has_knowledge_base": false
+    }
+  ],
+  "workflow_file": "/app/nextjs-project/workflow.json",
+  "response_schemas": {
+    "jira_dashboard_assistant": "/app/nextjs-project/response_schemas/jira_dashboard_assistant.json"
+  }
+}

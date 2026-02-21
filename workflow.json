@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Project Management Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "jira_agent",
+      "type": "Agent",
+      "label": "Jira Dashboard Assistant",
+      "nodeCategory": "agent",
+      "agent_id": "6999acb13932d6fc00e7dc3b"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Structured Response",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "jira_agent"
+    },
+    {
+      "source": "jira_agent",
+      "target": "output_node"
+    }
+  ]
+}
